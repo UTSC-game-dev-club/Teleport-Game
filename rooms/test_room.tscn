@@ -1,0 +1,37 @@
+[gd_scene format=4 uid="uid://caa4xkfsiq2uo"]
+
+[ext_resource type="Script" uid="uid://bbevr0iqgt4s3" path="res://rooms/room.gd" id="1_2h60s"]
+[ext_resource type="PackedScene" uid="uid://dh4rwl2uahkgd" path="res://players/player.tscn" id="2_x6g0i"]
+[ext_resource type="Texture2D" uid="uid://b8bi38a24urrp" path="res://tiles/base-tile.png" id="3_xmnuq"]
+[ext_resource type="PackedScene" uid="uid://c37dw80xfsnrl" path="res://entities/slime.tscn" id="4_8kare"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8kare"]
+texture = ExtResource("3_xmnuq")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_p3a53"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8kare")
+
+[node name="test room" type="Node2D" unique_id=1695768509]
+script = ExtResource("1_2h60s")
+metadata/_custom_type_script = "uid://bbevr0iqgt4s3"
+
+[node name="player" parent="." unique_id=1107436216 instance=ExtResource("2_x6g0i")]
+position = Vector2(68, 30)
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=640075]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=252199504]
+position = Vector2(1, 7)
+tile_map_data = PackedByteArray("AAAEAAMAAAACAAAAAAAFAAMAAAACAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAACAAAAAAAIAAMAAAACAAAAAAAKAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAUAAAACAAAAAAANAAUAAAACAAAAAAAOAAUAAAACAAAAAAABAAYAAAACAAAAAAAAAAYAAAACAAAAAAAAAAoAAAACAAAAAAABAAoAAAACAAAAAAACAAoAAAACAAAAAAADAAoAAAACAAAAAAAEAAoAAAACAAAAAAAFAAoAAAACAAAAAAAGAAoAAAACAAAAAAAHAAoAAAACAAAAAAAIAAoAAAACAAAAAAAJAAoAAAACAAAAAAAKAAoAAAACAAAAAAALAAoAAAACAAAAAAAMAAoAAAACAAAAAAANAAoAAAACAAAAAAAOAAoAAAACAAAAAAAPAAoAAAACAAAAAAAQAAoAAAACAAAAAAARAAoAAAACAAAAAAD//wkAAAACAAAAAAD//wgAAAACAAAAAAD//wcAAAACAAAAAAD//wYAAAACAAAAAAD//wUAAAACAAAAAAD//wQAAAACAAAAAAD//wMAAAACAAAAAAD//wIAAAACAAAAAAD//wEAAAACAAAAAAD//wAAAAACAAAAAAAAAP//AAACAAAAAAABAP//AAACAAAAAAACAP//AAACAAAAAAADAP//AAACAAAAAAAEAP//AAACAAAAAAAFAP//AAACAAAAAAAGAP//AAACAAAAAAAHAP//AAACAAAAAAAIAP//AAACAAAAAAAJAP//AAACAAAAAAAKAP//AAACAAAAAAALAP//AAACAAAAAAAMAP//AAACAAAAAAANAP//AAACAAAAAAAOAP//AAACAAAAAAAPAP//AAACAAAAAAAQAP//AAACAAAAAAARAP//AAACAAAAAAASAAkAAAACAAAAAAASAAgAAAACAAAAAAASAAcAAAACAAAAAAASAAYAAAACAAAAAAASAAUAAAACAAAAAAASAAQAAAACAAAAAAASAAMAAAACAAAAAAASAAIAAAACAAAAAAASAAEAAAACAAAAAAASAAAAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAAFAAgAAAACAAAAAAAEAAgAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_p3a53")
+
+[node name="Slime" parent="." unique_id=1397204231 instance=ExtResource("4_8kare")]
+position = Vector2(137, 42)

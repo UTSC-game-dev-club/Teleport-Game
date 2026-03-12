@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dh4rwl2uahkgd"]
+
+[ext_resource type="Texture2D" uid="uid://claivt1vjisv" path="res://players/player.png" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://dhq5gatm48ylo" path="res://players/player.gd" id="1_rkbax"]
+[ext_resource type="PackedScene" uid="uid://bw1a6sf8mlnwa" path="res://players/cursor/cursor.tscn" id="3_wu7mp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
+size = Vector2(4, 15)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i6aj8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oul6g")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D" unique_id=1828620653 node_paths=PackedStringArray("animation", "cursor")]
+script = ExtResource("1_rkbax")
+max_speed = 80.0
+acceleration = 800.0
+jump_speed = 200.0
+animation = NodePath("Sprite2D")
+cursor = NodePath("cursor")
+metadata/_custom_type_script = "uid://dhq5gatm48ylo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=760944475]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_rkbax")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=447535950]
+sprite_frames = SubResource("SpriteFrames_i6aj8")
+animation = &"idle"
+
+[node name="cursor" parent="." unique_id=746154346 instance=ExtResource("3_wu7mp")]
+
+[connection signal="body_entered" from="cursor" to="cursor" method="_on_body_entered"]

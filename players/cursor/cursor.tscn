@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bw1a6sf8mlnwa"]
+
+[ext_resource type="Script" uid="uid://53jkqvl0bkv4" path="res://players/cursor/cursor.gd" id="1_ky8j0"]
+[ext_resource type="Texture2D" uid="uid://b1yp2konqpjlh" path="res://players/cursor/cursor.png" id="1_w3rlk"]
+[ext_resource type="Texture2D" uid="uid://bl5thc22wkw1q" path="res://players/cursor/cursor-inner.png" id="2_ky8j0"]
+[ext_resource type="Texture2D" uid="uid://bqi471cwkddc2" path="res://players/cursor/hover.png" id="4_1mox2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1mox2"]
+
+[node name="cursor" type="Area2D" unique_id=746154346 node_paths=PackedStringArray("hover")]
+visible = false
+z_index = 100
+scale = Vector2(1.4, 1.4)
+script = ExtResource("1_ky8j0")
+hover = NodePath("hover")
+metadata/_custom_type_script = "uid://53jkqvl0bkv4"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=88208774]
+shape = SubResource("CircleShape2D_1mox2")
+
+[node name="cursor-outer" type="Sprite2D" parent="." unique_id=1869654050]
+modulate = Color(1, 1, 1, 0.67058825)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_w3rlk")
+
+[node name="cursor-inner" type="Sprite2D" parent="." unique_id=1761152225]
+modulate = Color(1, 1, 1, 0.28235295)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_ky8j0")
+
+[node name="hover" type="Sprite2D" parent="." unique_id=919287482]
+visible = false
+texture = ExtResource("4_1mox2")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://hjkhu5g420qu"]
+
+[ext_resource type="Texture2D" uid="uid://bqi471cwkddc2" path="res://players/cursor/hover.png" id="1_cvp1t"]
+
+[node name="hover" type="Sprite2D" unique_id=2143648965]
+z_index = 99
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("1_cvp1t")
