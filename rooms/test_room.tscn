@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bbevr0iqgt4s3" path="res://rooms/room.gd" id="1_2h60s"]
 [ext_resource type="PackedScene" uid="uid://dh4rwl2uahkgd" path="res://players/player.tscn" id="2_x6g0i"]
 [ext_resource type="Texture2D" uid="uid://b8bi38a24urrp" path="res://tiles/base-tile.png" id="3_xmnuq"]
-[ext_resource type="PackedScene" uid="uid://c37dw80xfsnrl" path="res://entities/slime.tscn" id="4_8kare"]
+[ext_resource type="PackedScene" uid="uid://c37dw80xfsnrl" path="res://enemies/slime/slime.tscn" id="4_8kare"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8kare"]
 texture = ExtResource("3_xmnuq")

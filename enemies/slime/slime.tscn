@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c37dw80xfsnrl"]
+
+[ext_resource type="Script" uid="uid://ctahl0dycyae8" path="res://enemies/slime/slime.gd" id="1_j284o"]
+[ext_resource type="Texture2D" uid="uid://d1h8drecck7or" path="res://enemies/slime/slime.png" id="2_aom40"]
+[ext_resource type="Script" uid="uid://cfb17e327aguu" path="res://components/swappable_component.gd" id="3_6326o"]
+[ext_resource type="Script" uid="uid://htk8yqttw7t" path="res://components/gravity_component.gd" id="4_57eei"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_imykf"]
+size = Vector2(10, 9)
+
+[node name="Slime" type="CharacterBody2D" unique_id=354792406 node_paths=PackedStringArray("gravity_component")]
+script = ExtResource("1_j284o")
+gravity_component = NodePath("Gravity_Component")
+metadata/_custom_type_script = "uid://ctahl0dycyae8"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=969902588]
+position = Vector2(0, -4)
+texture = ExtResource("2_aom40")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526698565]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_imykf")
+
+[node name="Swappable_Component" type="Node" parent="." unique_id=1803536090]
+script = ExtResource("3_6326o")
+metadata/_custom_type_script = "uid://cfb17e327aguu"
+
+[node name="Gravity_Component" type="Node" parent="." unique_id=693421779]
+script = ExtResource("4_57eei")
+metadata/_custom_type_script = "uid://htk8yqttw7t"

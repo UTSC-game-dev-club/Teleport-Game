@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://claivt1vjisv" path="res://players/player.png" id="1_oul6g"]
 [ext_resource type="Script" uid="uid://dhq5gatm48ylo" path="res://players/player.gd" id="1_rkbax"]
 [ext_resource type="PackedScene" uid="uid://bw1a6sf8mlnwa" path="res://players/cursor/cursor.tscn" id="3_wu7mp"]
+[ext_resource type="Script" uid="uid://htk8yqttw7t" path="res://components/gravity_component.gd" id="4_60y4r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
 size = Vector2(4, 15)
@@ -18,11 +19,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="player" type="CharacterBody2D" unique_id=1828620653 node_paths=PackedStringArray("animation", "cursor")]
+[node name="player" type="CharacterBody2D" unique_id=1828620653 node_paths=PackedStringArray("gravity_component", "animation", "cursor")]
 script = ExtResource("1_rkbax")
 max_speed = 80.0
 acceleration = 800.0
 jump_speed = 200.0
+gravity_component = NodePath("Gravity_Component")
 animation = NodePath("Sprite2D")
 cursor = NodePath("cursor")
 metadata/_custom_type_script = "uid://dhq5gatm48ylo"
@@ -36,5 +38,9 @@ sprite_frames = SubResource("SpriteFrames_i6aj8")
 animation = &"idle"
 
 [node name="cursor" parent="." unique_id=746154346 instance=ExtResource("3_wu7mp")]
+
+[node name="Gravity_Component" type="Node" parent="." unique_id=739870474]
+script = ExtResource("4_60y4r")
+metadata/_custom_type_script = "uid://htk8yqttw7t"
 
 [connection signal="body_entered" from="cursor" to="cursor" method="_on_body_entered"]
