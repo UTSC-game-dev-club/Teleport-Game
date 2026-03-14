@@ -4,6 +4,7 @@ class_name Cursor
 
 @onready var swappable: Node2D = null
 @export var hover: Sprite2D
+@export var cooldown_animation: AnimationPlayer
 
 signal perform_swap(swappable: Node2D)
 
@@ -31,5 +32,9 @@ func _on_body_exited(_body: Node2D) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse_click"):
+		if cooldown_animation.is_playing():
+			return
+		cooldown_animation.play(&"play")
 		if swappable != null:
 			perform_swap.emit.call_deferred(swappable)
+			

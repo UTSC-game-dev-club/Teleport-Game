@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dtkqk145bocfl"]
+
+[ext_resource type="Texture2D" uid="uid://cr1q8tqp2crgp" path="res://rooms/items/trigger/trigger.png" id="1_2neh7"]
+[ext_resource type="Script" uid="uid://bnno54ftgq0ly" path="res://rooms/items/trigger/trigger.gd" id="1_ubmba"]
+[ext_resource type="Texture2D" uid="uid://bf3q0pa2acfpw" path="res://rooms/items/trigger/trigger-triggered-animation.png" id="2_ubmba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbkuh"]
+atlas = ExtResource("2_ubmba")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kcfl"]
+atlas = ExtResource("2_ubmba")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_droq0"]
+atlas = ExtResource("2_ubmba")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2efxp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_2neh7")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbkuh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kcfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_droq0")
+}],
+"loop": false,
+"name": &"triggered",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2neh7"]
+size = Vector2(16, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ubmba"]
+size = Vector2(16, 4)
+
+[node name="trigger" type="RigidBody2D" unique_id=817574053 node_paths=PackedStringArray("animation", "button_area")]
+script = ExtResource("1_ubmba")
+animation = NodePath("AnimatedSprite2D")
+button_area = NodePath("button_area")
+metadata/_custom_type_script = "uid://bnno54ftgq0ly"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1790477843]
+sprite_frames = SubResource("SpriteFrames_2efxp")
+animation = &"triggered"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=317074378]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_2neh7")
+
+[node name="button_area" type="Area2D" parent="." unique_id=973417214]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="button_area" unique_id=1392704205]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_ubmba")
+debug_color = Color(0.9744286, 0, 0.43028787, 0.41960785)
